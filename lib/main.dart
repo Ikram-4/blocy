@@ -1,4 +1,4 @@
-import 'package:bloc_chatapp/bloc/chat_event.dart';
+import 'bloc/chat_event.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'repositories/chat_repository.dart';
@@ -24,7 +24,21 @@ class MyApp extends StatelessWidget {
       child: BlocProvider(
         create: (_) => ChatBloc(repo)..add(LoadMessages()),
         child: MaterialApp(
+          title: 'Local Chat (BLoC)',
           debugShowCheckedModeBanner: false,
+          theme: ThemeData(
+            useMaterial3: true,
+            colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+            scaffoldBackgroundColor: Colors.grey.shade100,
+            appBarTheme: const AppBarTheme(elevation: 0, centerTitle: true),
+            elevatedButtonTheme: ElevatedButtonThemeData(
+              style: ElevatedButton.styleFrom(
+                shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(24),
+                ),
+              ),
+            ),
+          ),
           home: const ChatScreen(),
         ),
       ),
